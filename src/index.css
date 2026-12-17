@@ -46,9 +46,21 @@
 
 .section-title { font-size: 13px; font-weight: 600; }
 .export-trigger { anchor-name: --export-trigger; }
-.export-menu { position-anchor: --export-trigger; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0; }
-.canvas { min-height: 330px; background-image: radial-gradient(var(--border) 0.7px, transparent 0.7px); background-size: 18px 18px; }
-.megaminx { touch-action: manipulation; }
+/* Popovers sit under their trigger; browsers without anchor() keep the fixed offsets before it. */
+.export-menu { position-anchor: --export-trigger; inset: auto; top: 4.5rem; top: anchor(bottom); right: 1rem; right: anchor(right); margin: 0.5rem 0 0; }
+.puzzle-trigger { anchor-name: --puzzle-trigger; }
+.puzzle-menu { position-anchor: --puzzle-trigger; inset: auto; top: 4.5rem; top: anchor(bottom); left: 1rem; left: anchor(left); min-width: anchor-size(width); margin: 0.5rem 0 0; }
+.canvas { min-height: 330px; }
+.canvas, .thumb { background-image: radial-gradient(var(--border) 0.7px, transparent 0.7px); background-size: 18px 18px; }
+.puzzle-menu a { transition: background-color 100ms; }
+.puzzle-menu a:hover, .puzzle-menu a[aria-current="page"] { background: var(--secondary); }
+.puzzle-card article { transition: translate 100ms, box-shadow 100ms; }
+.puzzle-card:hover article { translate: 0 -2px; box-shadow: 0 8px 20px #20253218; }
+.puzzle-card:focus-visible { outline: none; }
+.puzzle-card:focus-visible article { outline: 2px solid #2563eb; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+.puzzle { touch-action: manipulation; }
 .sticker { transition: filter 100ms; }
 .sticker:hover { filter: brightness(1.14); }
 .sticker:focus-visible { outline: none; stroke: #2563eb; stroke-width: 6px; }
@@ -59,7 +71,7 @@
   .app-shell { display: grid; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; }
   .workspace, .preview-panel, .canvas { min-height: 0; }
   .workspace > aside { overflow-y: auto; }
-  .megaminx { height: 100%; max-height: 100%; }
+  .puzzle { height: 100%; max-height: 100%; }
 }
-@media (max-width: 1023px) { .canvas { flex: none; } .megaminx { max-height: 55svh; min-height: 280px; } }
-@media (prefers-reduced-motion: reduce) { .sticker, .swatch { transition: none; } }
+@media (max-width: 1023px) { .canvas { flex: none; } .puzzle { max-height: 55svh; min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .sticker, .swatch, .puzzle-menu a, .puzzle-card article { transition: none; } }

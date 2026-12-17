@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f7f8fa;
+  --surface: #ffffff;
+  --foreground: #202532;
+  --muted-foreground: #687181;
+  --secondary: #edf0f5;
+  --border: #e2e5eb;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #111827;
+  --surface: #1f2937;
+  --foreground: #f3f4f6;
+  --muted-foreground: #a8b3c3;
+  --secondary: #374151;
+  --border: #4b5563;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-input: var(--border);
+  --color-ring: #2563eb;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+}
+
+.section-title { font-size: 13px; font-weight: 600; }
+.export-trigger { anchor-name: --export-trigger; }
+.export-menu { position-anchor: --export-trigger; inset: auto; top: anchor(bottom); right: anchor(right); margin: 0.5rem 0 0; }
+.canvas { min-height: 330px; background-image: radial-gradient(var(--border) 0.7px, transparent 0.7px); background-size: 18px 18px; }
+.megaminx { touch-action: manipulation; }
+.sticker { transition: filter 100ms; }
+.sticker:hover { filter: brightness(1.14); }
+.sticker:focus-visible { outline: none; stroke: #2563eb; stroke-width: 6px; }
+.swatch { transition: transform 100ms, box-shadow 100ms; }
+.swatch:hover { transform: translateY(-2px); box-shadow: 0 4px 8px #20253215; }
+.swatch[aria-pressed="true"] { outline: 2px solid #2563eb; outline-offset: 3px; }
+@media (min-width: 1024px) {
+  .app-shell { display: grid; height: 100svh; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .workspace, .preview-panel, .canvas { min-height: 0; }
+  .workspace > aside { overflow-y: auto; }
+  .megaminx { height: 100%; max-height: 100%; }
+}
+@media (max-width: 1023px) { .canvas { flex: none; } .megaminx { max-height: 55svh; min-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .sticker, .swatch { transition: none; } }
